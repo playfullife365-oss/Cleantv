@@ -42,8 +42,8 @@ p{margin:0 0 .8em}
 .steps{counter-reset:s}
 /* phone */
 .stage{display:flex;flex-direction:column;align-items:center;gap:14px}
-.phone{width:min(360px,100%);aspect-ratio:9/18.6;background:#050404;border-radius:46px;padding:11px;box-shadow:0 0 0 2px #2b2625,0 30px 60px -30px rgba(0,0,0,.5)}
-.scr{height:100%;border-radius:36px;background:#0e0c0c;color:#f4f1ee;overflow:hidden;display:flex;flex-direction:column;font-size:13.5px;position:relative}
+.phone{width:min(360px,100%);aspect-ratio:9/18.6;height:auto;max-height:744px;background:#050404;border-radius:46px;padding:11px;box-shadow:0 0 0 2px #2b2625,0 30px 60px -30px rgba(0,0,0,.5)}
+.scr{height:100%;min-height:0;border-radius:36px;background:#0e0c0c;color:#f4f1ee;overflow:hidden;display:flex;flex-direction:column;font-size:13.5px;position:relative}
 .sb{display:flex;justify-content:space-between;padding:12px 24px 4px;font-weight:600;font-size:13px}
 .sb .isl{width:92px;height:24px;background:#000;border-radius:14px;margin-top:-4px}
 .apphead{padding:6px 18px 10px;display:flex;justify-content:space-between;align-items:flex-end}
@@ -58,7 +58,7 @@ p{margin:0 0 .8em}
 .tabs button[aria-selected=true]{color:#fff}
 .tabs button[aria-selected=true] svg{stroke:#ff3b4f}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
-.chips span{border:1px solid #3a3431;border-radius:99px;padding:4px 10px;white-space:nowrap;font-size:12px;color:#cfc7c2}
+.chips span{flex:none;cursor:pointer;border:1px solid #3a3431;border-radius:99px;padding:4px 10px;white-space:nowrap;font-size:12px;color:#cfc7c2}
 .chips span.on{background:#f4f1ee;color:#111;border-color:#f4f1ee}
 .card{background:#1a1716;border-radius:16px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center}
 .card .lg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:850 17px Archivo,sans-serif;font-stretch:72%;color:#fff}
@@ -81,8 +81,8 @@ p{margin:0 0 .8em}
 .dots span.in{background:#e3001b;color:#fff;border-color:#e3001b}
 .cta{display:block;width:100%;border:0;border-radius:14px;background:#f4f1ee;color:#111;font:700 14px Inter,sans-serif;padding:12px;cursor:pointer;min-height:44px}
 .cta:active{transform:scale(.98)}
-.toast{position:absolute;left:14px;right:14px;top:56px;background:#0a7d45;color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;font-size:13px;transform:translateY(-140%);transition:transform .3s}
-.toast.show{transform:none}
+.toast{position:absolute;left:14px;right:14px;top:56px;background:#0a7d45;color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;font-size:13px;transform:translateY(-140%);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+.toast.show{transform:none;opacity:1}
 .route{position:relative;padding-left:30px}
 .route::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:4px;background:#e3001b;border-radius:4px}
 .stop{position:relative;padding:8px 0 10px}
@@ -338,7 +338,7 @@ const T={
   const hubs=['All','Leidseplein','Rembrandtplein','Centrum','Noord','Oost'];
   const list=C.map((c,i)=>({c,i})).filter(o=>st.hub==='All'||o.c.h===st.hub);
   return `<div class="chips">${hubs.map(h=>`<span class="${h===st.hub?'on':''}" data-h="${h}">${h}</span>`).join('')}</div>`+
-  list.map(({c,i})=>{const inn=st.inn.includes(i),full=LEFT[i]===0&&!inn;return `<div class="card ${inn?'done':''}">${logo(c)}<div><b>${esc(c.n)}</b><small>${c.m} · ${c.h}</small><div class="meter"><i style="width:${Math.round(LEFT[i]/c.cap*100)}%;background:${LEFT[i]<10?'#ff9f1c':'#3ed68a'}"></i></div></div><div class="q">${inn?'<b>✓</b><br>Checked in':full?'<b>Full</b><br>pass spots':`<b>${Q[i]} min</b><br>${LEFT[i]} spots`}</div></div>`}).join('');
+  list.map(({c,i})=>{const inn=st.inn.includes(i),full=LEFT[i]===0&&!inn;return `<div class="card ${inn?'done':''}">${logo(c)}<div><b>${esc(c.n)}</b><small>${c.m} · ${c.h}</small><div class="meter"><i style="width:${Math.round(LEFT[i]/c.cap*100)}%;background:${LEFT[i]<10?'#ff9f1c':'#3ed68a'}"></i></div></div><div class="q">${inn?'<b>✓</b><br>Checked in':full?'<b>Full</b><br>pass spots':`<b>${Q[i]?Q[i]+' min':'No queue'}</b><br>${LEFT[i]} spots`}</div></div>`}).join('');
  },
  route(){
   const legs=['','12 min walk','2 min walk','4 min walk','14 min walk','3 min walk','12 min walk + ferry'];
