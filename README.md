@@ -64,3 +64,8 @@ Some Google TV builds keep bringing back their own launcher. If yours does, you 
 ## License
 
 MIT
+
+## Also in this repo: CleanVPN
+
+[`vpn/`](vpn/README.md) holds CleanVPN, a self-hosted WireGuard VPN: a script that sets up your own VPN
+server, and an Android app to connect to it.

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CleanVPN</string>
+    <string name="tagline">Your own private VPN</string>
+
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="status_connected">Protected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_disconnecting">Disconnecting…</string>
+    <string name="status_disconnected">Not protected</string>
+    <string name="tap_to_connect">Tap the button to connect</string>
+    <string name="connected_to">%1$s · %2$s</string>
+    <string name="download">Download</string>
+    <string name="upload">Upload</string>
+    <string name="dash">—</string>
+
+    <string name="server">Server</string>
+    <string name="servers">Servers</string>
+    <string name="add_server">Add server</string>
+    <string name="add_server_hint">Scan the QR code from your server</string>
+    <string name="no_endpoint">No address in config</string>
+    <string name="add_scan">Scan QR code</string>
+    <string name="add_file">Import .conf file</string>
+    <string name="add_paste">Paste config</string>
+    <string name="paste_hint">[Interface]\nPrivateKey = …</string>
+    <string name="scan_prompt">Point at the QR code your server printed</string>
+    <string name="name_server">Name this server</string>
+    <string name="server_added">Added %1$s</string>
+    <string name="remove">Remove</string>
+    <string name="remove_which">Remove which server?</string>
+    <string name="remove_confirm">Remove %1$s from this phone?</string>
+    <string name="next">Next</string>
+    <string name="save">Save</string>
+
+    <string name="kill_switch">Block internet without VPN</string>
+    <string name="kill_switch_help">Android can keep CleanVPN always on and block all traffic whenever the VPN is down, so nothing ever leaks.\n\nIn the next screen, tap the gear next to CleanVPN and turn on \"Always-on VPN\" and \"Block connections without VPN\".</string>
+    <string name="open_settings">Open settings</string>
+    <string name="no_vpn_settings">This device has no VPN settings screen.</string>
+    <string name="no_file_picker">No file picker on this device.</string>
+
+    <string name="error_bad_config">That isn\'t a WireGuard config</string>
+    <string name="error_bad_config_help">Use the config or QR code printed by cleanvpn.sh add &lt;name&gt; on your server. It starts with [Interface].</string>
+    <string name="error_not_authorized">CleanVPN needs permission to set up a VPN.</string>
+    <string name="error_dns">Couldn\'t find the server\'s address. Check your internet connection.</string>
+    <string name="error_start">Couldn\'t start the VPN.</string>
+    <string name="error_read_file">Couldn\'t read that file.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A green shield with a white keyhole, inside the adaptive-icon safe zone. -->
+    <path android:fillColor="@color/on"
+        android:pathData="M54,30L74,38L74,53C74,65.5 65.5,75.5 54,79C42.5,75.5 34,65.5 34,53L34,38Z" />
+    <path android:fillColor="@color/background"
+        android:pathData="M54,46m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0M51.5,49.5L56.5,49.5L58,62L50,62Z" />
+</vector>

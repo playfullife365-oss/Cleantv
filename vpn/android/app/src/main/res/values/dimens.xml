@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="power_size">168dp</dimen>
+    <dimen name="ring_size">232dp</dimen>
+    <dimen name="ring_width">14dp</dimen>
+    <dimen name="dialog_padding">24dp</dimen>
+</resources>
